@@ -1,4 +1,5 @@
 # Versions épinglées (voir intake-py/requirements.txt).
 fastapi[standard]==0.143.3
-litellm==1.105.1
+litellm==1.114.2
+filelock==4.7.0   # dépendance de litellm, au-dessus des failles de décembre 2026
 python-dotenv
