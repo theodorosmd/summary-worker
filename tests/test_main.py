@@ -78,3 +78,14 @@ def test_pieton_renverse():
     data = resumer("I was hit by a car while crossing, they took me to the hospital").json()
     assert data["accident_type"] == "car"
     assert data["injured"] is True
+
+
+def test_jeton_interne_exige_quand_configure(monkeypatch):
+    monkeypatch.setenv("INTERNAL_TOKEN", "secret-interne")
+    assert resumer("I slipped").status_code == 401
+    r = client.post(
+        "/summarize",
+        json={"call_id": "call-1", "text": "I slipped"},
+        headers={"X-Internal-Token": "secret-interne"},
+    )
+    assert r.status_code == 200
